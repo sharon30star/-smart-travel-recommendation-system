@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>My Bookings</title>
+  <style>
+    body {font-family: Arial, sans-serif; background:#f0f8ff; margin:0; color:#333;}
+    table {width:80%; margin:20px auto; border-collapse:collapse;}
+    th, td {padding:10px; border:1px solid #ccc; text-align:center;}
+    th {background:#0077b6; color:white;}
+    button {
+      padding:6px 10px; background:#d9534f; color:white;
+      border:none; border-radius:5px; cursor:pointer;
+    }
+    button:hover {background:#c9302c;}
+    .flash-message {
+      width:80%; margin:20px auto; padding:10px;
+      background:#d4edda; color:#155724;
+      border:1px solid #c3e6cb; border-radius:5px;
+      text-align:center;
+    }
+  </style>
+</head>
+<body>
+  <h1 style="text-align:center;">My Bookings</h1>
+
+  <!-- ✅ Success / Flash Messages -->
+  {% with messages = get_flashed_messages() %}
+    {% if messages %}
+      <div class="flash-message">
+        {% for message in messages %}
+          <p>{{ message }}</p>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  <table>
+    <tr>
+      <th>Airline</th>
+      <th>Route</th>
+      <th>Price</th>
+      <th>Date</th>
+      <th>Status</th>
+      <th>Seat</th>
+      <th>Action</th>
+    </tr>
+    {% for b in bookings %}
+    <tr>
+      <td>{{ b.airline }}</td>
+      <td>{{ b.origin }} → {{ b.destination }}</td>
+      <td>${{ b.price }}</td>
+      <td>{{ b.booking_date }}</td>
+      <td>{{ b.status }}</td>
+      <td>{{ b.seat_number }}</td>
+      <td>
+        <form action="/cancel_booking/{{ b.id }}" method="POST"
+              onsubmit="return confirm('Are you sure you want to cancel this booking?');">
+          <button type="submit">Cancel</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Travel Recommendations - Travel Smart</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin:0;
+      background:#f0f8ff;
+      color:#333;
+    }
+    header {
+      background:#0077b6;
+      color:white;
+      padding:15px;
+      text-align:center;
+    }
+    nav a {
+      margin:0 15px;
+      color:white;
+      text-decoration:none;
+    }
+    section {
+      padding:40px;
+    }
+    .container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 25px;
+    }
+    .card {
+      background:#a5e7f5;
+      border-radius:15px;
+      box-shadow:0 6px 12px rgba(0,0,0,0.15);
+      width:280px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      overflow: hidden;
+    }
+    .card:hover {
+      transform: translateY(-8px) scale(1.03);
+      box-shadow:0 10px 18px rgba(0,0,0,0.25);
+    }
+    .card-header {
+      background:#0077b6;
+      color:white;
+      padding:12px;
+      font-size:18px;
+      font-weight:bold;
+      text-align:center;
+    }
+    .card-body {
+      padding:15px;
+    }
+    .card-body p {
+      margin:10px 0;
+      line-height:1.4;
+    }
+    footer {
+      text-align:center;
+      padding:10px;
+      background:#0077b6;
+      color:white;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Recommended Destinations</h1>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/signup">Signup</a>
+      <a href="/login">Login</a>
+      <a href="/logout">Logout</a>
+    </nav>
+  </header>
+
+  <section>
+    <h2>Explore Your Next Adventure</h2>
+    <div class="container">
+      {% for d in destinations %}
+      <div class="card">
+        <div class="card-header">{{ d.name }}</div>
+        <div class="card-body">
+          <p><strong>Location:</strong> {{ d.location }}</p>
+          <p><strong>Price:</strong> ${{ d.price }}</p>
+          <p>{{ d.description }}</p>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <footer><p>&copy; 2026 Travel Smart</p></footer>
+</body>
+</html>

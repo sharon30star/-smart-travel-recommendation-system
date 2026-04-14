@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Smart - Travel Recommendation</title>
+  <style>
+    body {font-family: Arial, sans-serif; margin:0; background:#f0f8ff; color:#333;}
+    header {background:#0077b6; color:white; padding:15px; text-align:center;}
+    nav a {margin:0 15px; color:white; text-decoration:none;}
+    .hero {text-align:center; padding:50px; background:#caf0f8;}
+    .btn {
+      padding:10px 20px;
+      background:#0077b6;
+      color:white;
+      border:none;
+      cursor:pointer;
+      border-radius:6px;
+      font-weight:bold;
+    }
+    .btn:hover {background:#005f8d;}
+    /* Hidden About section */
+    #about {
+      display:none;
+      padding:40px;
+      background:#ffffff;
+      text-align:center;
+    }
+    footer {text-align:center; padding:10px; background:#0077b6; color:white;}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Smart - Travel Recommendation</h1>
+    <nav>
+      <a href="/login">Login</a>
+      <a href="/signup">Signup</a>
+      <a href="/recommendation">Explore Destinations</a>
+      <a href="/flights">Explore flights</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h2>Your Personalized Travel Guide</h2>
+    <p>Discover destinations tailored to your preferences.</p>
+    <button class="btn" onclick="showAbout()">Get Started</button>
+  </section>
+
+  <!-- About section (hidden until button clicked) -->
+  <section id="about">
+    <h2>About Travel Smart</h2>
+    <p>
+      Travel Smart is your personalized travel companion.  
+      We help you explore destinations tailored to your interests, compare prices,  
+      and plan your next adventure with ease.
+    </p>
+  </section>
+
+  <footer><p>&copy; 2026 Travel Smart</p></footer>
+
+  <script>
+    function showAbout() {
+      document.getElementById("about").style.display = "block";
+      // Optional: scroll to it
+      document.getElementById("about").scrollIntoView({behavior: "smooth"});
+    }
+  </script>
+</body>
+</html>
